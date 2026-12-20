@@ -33,6 +33,7 @@ url-shortener/
 ├── server.js
 ├── package.json
 └── .gitignore
+└── README.md
 ```
 
 ## Getting Started
@@ -57,18 +58,18 @@ cd url-shortener
 npm install
 ```
 4. Create a new .env file in the project and add your MongoDB connection string:
-```text
+```env
 MONGODB_URL=your_mongodb_connection_string
 ```
 5. Start the Server
-```bash 
+```bash
 npm start
 ```
 The server runs at http://localhost:3030.
 
-## API EndPoints
+## API Endpoints
 
-#### 1. Generate a Short URL
+### 1. Generate a Short URL
 
 **Endpoint:** POST /shorten
 **Request Body:**
@@ -87,7 +88,7 @@ The generated short URL can be accessed at:
 ```text
 http://localhost:3030/shorten/a1b2c3d4
 ```
-#### 2. Redirect to Original URL
+### 2. Redirect to Original URL
 
 **Endpoint:** GET /shorten/:shortId
 
