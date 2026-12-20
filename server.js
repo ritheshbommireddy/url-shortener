@@ -1,7 +1,6 @@
 const express = require('express');
 const connectDB = require("./db");
 const app = express();
-const url = require("./models/url");
 const urlRoute = require('./routes/urlRoute');
 
 app.use(express.json());

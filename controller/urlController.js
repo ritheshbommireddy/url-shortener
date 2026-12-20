@@ -1,4 +1,3 @@
-const express = require('express');
 const {setURL, getURL} = require("../models/url");
 const crypto = require('crypto');
 
@@ -23,19 +22,25 @@ async function handleGeneration(req,res){
             error : "Invalid URL"
         });
     }
-
-    while(true){
+    let retryCount = 1;
+    while(retryCount <= 5){
         try{
             const shortId = crypto.randomBytes(6).toString('base64url').slice(0,8);
             await setURL(shortId, url);
-            return res.status(200).json({id : shortId});
+            return res.status(201).json({id : shortId});
         }catch(error){
-            if(error.code != 11000)
+            if(error.code === 11000){
+                retryCount++;
+            }
+            if(error.code !== 11000)
                 return res.status(500).json({
                     error : "Failed to create URL"
             });
         }
     }
+    return res.status(500).json({
+        error: "Could not generate a unique short URL after 5 attempts"
+    });
 }
 
 async function handleRedirected(req,res){
