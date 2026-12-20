@@ -60,3 +60,46 @@ MONGODB_URL = your_mongodb_connection_string
 npm start
 ```
 The server runs at http://localhost:3030.
+
+### API EndPoints
+
+#### 1. Generate a Short URL
+**Endpoint:** POST /shorten
+**Request Body:**
+```json
+{
+    "url": "https://www.example.com"
+}
+```
+**Successful Response (201 Created):**
+```json
+{
+    "id" : "a1b2c3d4"
+}
+```
+The generated short URL can be accessed at:
+```text
+http://localhost:3030/shorten/a1b2c3d4
+```
+#### 2. Redirect to Original URL
+**Endpoint:** GET /shorten/:shortId
+**Example:**
+```text
+GET http://localhost:3030/shorten/a1b2c3d4
+```
+If the short ID exists, the server redirects the user to the corresponding original URL.
+
+## Error Responses:
+| Status Code | Description |
+| :--- | :--- |
+| 400 | Invalid or unsupported URL |
+| 404 | Short URL not found |
+| 500 | Internal server error |
+
+## How It Works
+1. The client sends a long URL through a POST request.
+2. The controller validates the URL.
+3. A unique short ID is generated using Node.js Crypto.
+4. The short ID and original URL are stored in MongoDB.
+5. When a user accesses the short URL, the controller retrieves the original URL from MongoDB.
+6. The server redirects the user to the original destination.
