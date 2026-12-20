@@ -32,8 +32,8 @@ url-shortener/
 ├── db.js
 ├── server.js
 ├── package.json
+├── README.md
 └── .gitignore
-└── README.md
 ```
 
 ## Getting Started
@@ -99,7 +99,7 @@ GET http://localhost:3030/shorten/a1b2c3d4
 
 If the short ID exists, the server redirects the user to the corresponding original URL.
 
-### Error Responses:
+### Error Responses
 
 | Status Code | Description |
 | :--- | :--- |
