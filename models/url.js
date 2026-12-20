@@ -15,15 +15,11 @@ const urlSchema = new mongoose.Schema({
 const URL = mongoose.model("url", urlSchema);
 
 async function setURL(shortId, redirectURL){
-    try{
-        const entry = await URL.create({
-            shortId,
-            redirectURL
-        });
-        return entry;
-    }catch(error){
-        throw new Error(`Failed to save URL: ${error.message}`);
-    }
+   const entry = await URL.create({
+    shortId,
+    redirectURL
+   });
+   return entry;
 }
 
 async function getURL(shortId){

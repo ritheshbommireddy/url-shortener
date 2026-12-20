@@ -24,12 +24,17 @@ async function handleGeneration(req,res){
         });
     }
 
-    const shortId = crypto.randomBytes(6).toString('base64url').slice(0,8);
-    try{
-        await setURL(shortId, url);
-        return res.status(200).json({id: shortId});
-    }catch(error){
-        return res.status(500).json({error : 'Failed to create URL'});
+    while(true){
+        try{
+            const shortId = crypto.randomBytes(6).toString('base64url').slice(0,8);
+            await setURL(shortId, url);
+            return res.status(200).json({id : shortId});
+        }catch(error){
+            if(error.code != 11000)
+                return res.status(500).json({
+                    error : "Failed to create URL"
+            });
+        }
     }
 }
 
