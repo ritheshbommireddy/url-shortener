@@ -4,6 +4,26 @@ const crypto = require('crypto');
 
 async function handleGeneration(req,res){
     const {url} = req.body;
+    if(!url || typeof url != 'string'){
+        return res.status(400).json({
+            error : 'A valid URL is required.'
+        });
+    }
+
+    try{
+        const parsedURL = new URL(url);
+
+        if(parsedURL.protocol != "http:" && parsedURL.protocol != "https:"){
+            return res.status(400).json({
+                error: "Only HTTP or HTTPS URLs are allowed"
+            });
+        }
+    } catch(error){
+        return res.status(400).json({
+            error : "Invalid URL"
+        });
+    }
+
     const shortId = crypto.randomBytes(6).toString('base64url').slice(0,8);
     try{
         await setURL(shortId, url);
